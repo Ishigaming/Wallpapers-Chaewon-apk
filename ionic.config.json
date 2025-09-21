@@ -1,0 +1,7 @@
+{
+  "name": "Wallpapers apk",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

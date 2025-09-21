@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ 'LOGIN' | translate }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="changeLanguage('es')">ES</ion-button>
+      <ion-button (click)="changeLanguage('en')">EN</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content>
+  <app-input placeholder="{{ 'EMAIL' | translate }}"></app-input>
+  <app-input type="password" placeholder="{{ 'PASSWORD' | translate }}"></app-input>
+  <br>
+      <p>
+        <ion-router-link routerLink="/home">Create an account</ion-router-link>
+      </p>
+  <app-button text="{{ 'LOGIN' | translate }}"></app-button>
+</ion-content>
+
