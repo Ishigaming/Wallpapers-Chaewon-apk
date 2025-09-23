@@ -1,21 +1,44 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>{{ 'LOGIN' | translate }}</ion-title>
-    <ion-buttons slot="end">
-      <ion-button (click)="changeLanguage('es')">ES</ion-button>
-      <ion-button (click)="changeLanguage('en')">EN</ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-</ion-header>
-
-
-<ion-content>
-  <app-input placeholder="{{ 'EMAIL' | translate }}"></app-input>
-  <app-input type="password" placeholder="{{ 'PASSWORD' | translate }}"></app-input>
-  <br>
-      <p>
-        <ion-router-link routerLink="/home">Create an account</ion-router-link>
-      </p>
-  <app-button text="{{ 'LOGIN' | translate }}"></app-button>
+<ion-content class="login-background">
+  <div class="login-container">
+    <ion-card class="login-card">
+      <ion-card-header>
+        <ion-card-title class="title">{{ 'LOGIN' | translate }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <form (ngSubmit)="onLogin()">
+          <ion-item>
+            <ion-label position="floating">{{ 'Email' | translate }}</ion-label>
+            <ion-input
+              type="email"
+              [(ngModel)]="email"
+              name="email"
+              required>
+            </ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="floating">{{ 'Password' | translate }}</ion-label>
+            <ion-input
+              type="password"
+              [(ngModel)]="password"
+              name="password"
+              required>
+            </ion-input>
+          </ion-item>
+          <div class="language-container">
+            <ion-button size="small" (click)="changeLanguage('es')">ES</ion-button>
+            <ion-button size="small" (click)="changeLanguage('en')">EN</ion-button>
+          </div>
+          <p class="redirect">
+            <ion-router-link routerLink="/register">
+              {{ 'Create an account' | translate }}
+            </ion-router-link>
+          </p>
+          <ion-button expand="block" shape="round" type="submit">
+            <ion-icon slot="start" name="enter-outline"></ion-icon>
+            {{ 'LOGIN' | translate }}
+          </ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+  </div>
 </ion-content>
-

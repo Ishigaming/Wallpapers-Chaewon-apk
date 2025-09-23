@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { Authservice } from 'src/services/authservice';
+import { AuthService } from 'src/app/services/auth.service';
 import { TranslateService } from '@ngx-translate/core';
+import { Router } from '@angular/router';
+import { ToastController } from '@ionic/angular';
 
 @Component({
   selector: 'app-login',
@@ -9,32 +11,62 @@ import { TranslateService } from '@ngx-translate/core';
   standalone: false,
 })
 export class LoginPage implements OnInit {
-  email = "";
-  password = ""; 
+  name = '';
+  email = '';
+  password = '';
 
-  constructor(private auth: Authservice, private translate: TranslateService) { }
+  constructor(
+    private auth: AuthService,
+    private translate: TranslateService,
+    private router: Router,
+    private toastCtrl: ToastController
+  ) {}
 
-  ngOnInit() {
-  }
+  ngOnInit() {}
+
   async onLogin() {
     try {
       await this.auth.login(this.email, this.password);
-      alert('Sesion iniciada');
-    } catch (e) {
-      alert('Error ' + e);
+
+      this.router.navigate(['/home']);
+
+      const toast = await this.toastCtrl.create({
+        message: 'Sesión iniciada correctamente',
+        duration: 2000,
+        color: 'success',
+      });
+      toast.present();
+    } catch (e: any) {
+      const toast = await this.toastCtrl.create({
+        message: e.message || 'Error al iniciar sesión',
+        duration: 2000,
+        color: 'danger',
+      });
+      toast.present();
     }
   }
 
   async onRegister() {
     try {
-      await this.auth.register(this.email, this.password);
-      alert('Usuario registrado');
-    } catch (e) {
-      alert('Error: ' + e);
+      await this.auth.register(this.name, this.email, this.password);
+
+      const toast = await this.toastCtrl.create({
+        message: 'Usuario registrado correctamente',
+        duration: 2000,
+        color: 'success',
+      });
+      toast.present();
+    } catch (e: any) {
+      const toast = await this.toastCtrl.create({
+        message: e.message || 'Error al registrar usuario',
+        duration: 2000,
+        color: 'danger',
+      });
+      toast.present();
     }
   }
+
   changeLanguage(lang: string) {
     this.translate.use(lang);
   }
-
 }

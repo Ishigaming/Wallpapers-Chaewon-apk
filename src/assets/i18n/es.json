@@ -1,6 +1,16 @@
 {
   "LOGIN": "Iniciar sesión",
-  "REGISTER": "Registrarse",
-  "EMAIL": "Correo electrónico",
-  "PASSWORD": "Contraseña"
+  "Register": "Registrarse",
+  "Email": "Correo electrónico",
+  "Password": "Contraseña",
+  "BUTTON_LOGIN": "Ingresar",
+  "Already registered?": "¿No tienes cuenta? Regístrate",
+  "ERROR": "Correo o contraseña incorrectos",
+  "Name": "Nombre",
+  "Sing up": "Registrarse",
+  "Register success": "Usuario registrado correctamente",
+  "Register error": "Error al registrar usuario",
+  "Create an account":"Crear una cuenta"
 }
+
+
