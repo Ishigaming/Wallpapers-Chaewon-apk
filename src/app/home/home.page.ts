@@ -29,19 +29,12 @@ export class HomePage {
   }
 
   async addWallpaper() {
-    console.log('Botón presionado');
-
-    if (Capacitor.getPlatform() === 'web') {
-      console.warn('El selector de imágenes solo funciona en Android/iOS');
-      return;
-    }
 
     try {
       const perm = await FilePicker.requestPermissions();
       console.log('Permisos:', perm);
       const result = await FilePicker.pickImages({ readData: true });
       console.log('Resultado picker:', result);
-
       if (result.files.length > 0) {
         this.ngZone.run(() => this.uploading = true);
         await new Promise(r => setTimeout(r, 50)); 
@@ -49,7 +42,6 @@ export class HomePage {
           if (file.data) {
             const fileName = `wallpaper_${Date.now()}.jpg`;
             const base64Data = file.data;
-
             try {
               await this.supabaseService.uploadImage(fileName, base64Data);
               const publicUrl = this.supabaseService.getPublicUrl(fileName);
@@ -70,36 +62,48 @@ export class HomePage {
     }
   }
   async openWallpaperActions(wall: string) {
-  const actionSheet = await this.actionSheetController.create({
-    header: 'Actions',
-    cssClass: 'my-custom-action-sheet', 
-    buttons: [
-      {
-        text: 'Pantalla de bloqueo',
-        handler: () => {
-          console.log('Elegida: Pantalla de bloqueo', wall);
+    console.log('Hiciste clic en la imagen:', wall); 
+    const actionSheet = await this.actionSheetController.create({
+      header: 'Actions',
+      cssClass: 'my-custom-action-sheet', 
+      buttons: [
+        {
+          text: 'Pantalla de bloqueo',
+          handler: async () => {
+            console.log('Elegida: Pantalla de bloqueo', wall);
+            await this.setWallpaper(wall, 'lock'); 
+          }
+        },
+        {
+          text: 'Pantalla de inicio',
+          handler: async () => {
+            console.log('Elegida: Pantalla de inicio', wall);
+            await this.setWallpaper(wall, 'home'); 
+          }
+        },
+        {
+          text: 'Cancelar',
+          role: 'cancel',
+          handler: () => {
+            console.log('Cancel clicked');
+          }
         }
-      },
-      {
-        text: 'Pantalla de inicio',
-        handler: () => {
-          console.log('Elegida: Pantalla de inicio', wall);
-        }
-      },
-      {
-        text: 'Cancelar',
-        role: 'cancel',
-        handler: () => {
-          console.log('Cancel clicked');
-        }
+      ]
+    });
+    await actionSheet.present();
+  }
+  private async setWallpaper(imageUrl: string, screenType: 'home' | 'lock') {
+    if (Capacitor.isNativePlatform()) {
+      try {
+        await this.setWallpaper(imageUrl, screenType);
+        console.log(`Fondo de pantalla actualizado con éxito en la pantalla de ${screenType === 'home' ? 'inicio' : 'bloqueo'}.`);
+      } catch (error) {
+        console.error('Error al establecer el fondo de pantalla:', error);
       }
-    ]
-  });
-
-  await actionSheet.present();
-}
-
-
+    } else {
+      console.warn('Cambiar fondo de pantalla solo funciona en dispositivos móviles.');
+    }
+  }
   async logout() {
     await this.authService.logout();
     this.router.navigate(['/login']);

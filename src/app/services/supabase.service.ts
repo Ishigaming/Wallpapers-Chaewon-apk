@@ -10,7 +10,7 @@ export class SupabaseService {
   constructor() {
     this.supabase = createClient(
       'https://pknuoqwqlpcsxtfnijeo.supabase.co', 
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBrbnVvcXdxbHBjc3h0Zm5pamVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgzNDYxMjAsImV4cCI6MjA3MzkyMjEyMH0.hZOqfYZ1ISy1gdPoNvzA14Nhu_71woCulB-_AcXXtBE'                 
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBrbnVvcXdxbHBjc3h0Zm5pamVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgzNDYxMjAsImV4cCI6MjA3MzkyMjEyMH0.hZOqfYZ1ISy1gdPoNvzA14Nhu_71woCulB-_AcXXtBE' 
     );
   }
 
@@ -38,8 +38,9 @@ export class SupabaseService {
     }
     return bytes;
   }
-  getPublicUrl(fileName: string): string {
-  return `https://pknuoqwqlpcsxtfnijeo.supabase.co/storage/v1/object/public/wallpapers/${fileName}`;
-}
 
+  // ✅ CORRECCIÓN: El nombre del bucket en la URL debe ser 'Wallpapers' (con 'W' mayúscula)
+  getPublicUrl(fileName: string): string {
+    return `https://pknuoqwqlpcsxtfnijeo.supabase.co/storage/v1/object/public/Wallpapers/${fileName}`;
+  }
 }
