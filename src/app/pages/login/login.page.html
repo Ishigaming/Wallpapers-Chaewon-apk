@@ -4,25 +4,16 @@
       <ion-card-header>
         <ion-card-title class="title">{{ 'LOGIN' | translate }}</ion-card-title>
       </ion-card-header>
+      
       <ion-card-content>
         <form (ngSubmit)="onLogin()">
           <ion-item>
             <ion-label position="floating">{{ 'Email' | translate }}</ion-label>
-            <ion-input
-              type="email"
-              [(ngModel)]="email"
-              name="email"
-              required>
-            </ion-input>
+            <ion-input type="email" [(ngModel)]="email" placeholder="jane@doe.com" name="email" required></ion-input>
           </ion-item>
           <ion-item>
             <ion-label position="floating">{{ 'Password' | translate }}</ion-label>
-            <ion-input
-              type="password"
-              [(ngModel)]="password"
-              name="password"
-              required>
-            </ion-input>
+            <ion-input type="password" [(ngModel)]="password" placeholder="**********" name="password" required></ion-input>
           </ion-item>
           <div class="language-container">
             <ion-button size="small" (click)="changeLanguage('es')">ES</ion-button>

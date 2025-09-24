@@ -1,0 +1,43 @@
+.register-background {
+  --background: linear-gradient(to bottom, #1e1e1e, #111); 
+}
+
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.register-card {
+  width: 90%;
+  max-width: 350px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.title {
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.language-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.redirect {
+  text-align: center;
+  margin: 12px 0;
+}
+
+.redirect ion-router-link {
+  font-size: 14px;
+  color: #007bff;
+  text-decoration: none;
+}
+
+

@@ -10,7 +10,12 @@
   "Sing up": "Registrarse",
   "Register success": "Usuario registrado correctamente",
   "Register error": "Error al registrar usuario",
-  "Create an account":"Crear una cuenta"
+  "Create an account":"Crear una cuenta",
+  "Back to login": "Regresar al login",
+  "Last name": "Apellido",
+  "Edit profile": "Editar perfil",
+  "Save changes": "Guardar cambios"
+  
 }
 
 

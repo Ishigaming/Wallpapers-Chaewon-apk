@@ -1,3 +1,41 @@
-<ion-content [fullscreen]="true">
- <ion-button (click)="callPlugin()">Call plugin</ion-button>
+<ion-header>
+  <ion-toolbar>
+    <ion-title>My Wallpapers</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6" *ngFor="let wall of wallpapers">
+        <ion-card (click)="openWallpaperActions(wall)">
+          <img [src]="wall" alt="Wallpaper"/>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button>
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+    <ion-fab-list side="top">
+      <ion-fab-button (click)="goToUpdate()">
+        <ion-icon name="person-circle-outline"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button (click)="addWallpaper()">
+        <ion-icon name="image-outline"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button (click)="logout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-fab-button>
+    </ion-fab-list>
+  </ion-fab>
+  
+  <ion-loading
+    *ngIf="uploading"
+    message="Subiendo imagen a Supabase..."
+    spinner="circles"
+  ></ion-loading>
+
 </ion-content>

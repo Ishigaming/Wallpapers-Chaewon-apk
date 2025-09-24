@@ -12,8 +12,10 @@ import { ToastController } from '@ionic/angular';
 })
 export class LoginPage implements OnInit {
   name = '';
+  lastname = '';
   email = '';
   password = '';
+  
 
   constructor(
     private auth: AuthService,
@@ -48,7 +50,7 @@ export class LoginPage implements OnInit {
 
   async onRegister() {
     try {
-      await this.auth.register(this.name, this.email, this.password);
+      await this.auth.register(this.name, this.lastname, this.email, this.password);
 
       const toast = await this.toastCtrl.create({
         message: 'Usuario registrado correctamente',

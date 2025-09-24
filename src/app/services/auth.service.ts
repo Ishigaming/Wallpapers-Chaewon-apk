@@ -6,10 +6,27 @@ import { AngularFirestore } from '@angular/fire/compat/firestore';
   providedIn: 'root'
 })
 export class AuthService {
-  constructor(private auth: AngularFireAuth, private firestore: AngularFirestore) { }
+  constructor(private auth: AngularFireAuth, private firestore: AngularFirestore) {}
 
-  async register(name: string, email: string, password: string) {
-    return this.auth.createUserWithEmailAndPassword(email, password);
+  async register(name: string, lastname: string, email: string, password: string) {
+    try {
+      const userCredential = await this.auth.createUserWithEmailAndPassword(email, password);
+      const uid = userCredential.user?.uid;
+
+      if (uid) {
+        await this.firestore.collection('users').doc(uid).set({
+          uid: uid,
+          name: name,
+          lastname: lastname,
+          email: email,
+          createdAt: new Date()
+        });
+      }
+
+      return userCredential.user;
+    } catch (error) {
+      throw error;
+    }
   }
 
   async login(email: string, password: string) {

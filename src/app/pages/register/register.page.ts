@@ -12,6 +12,7 @@ import { ToastController } from '@ionic/angular';
 })
 export class RegisterPage implements OnInit {
 name: string = '';
+lastname: string = '';
 email: string = '';
 password: string = '';
 
@@ -27,7 +28,7 @@ password: string = '';
 
   async onRegister() {
     try {
-      await this.authService.register(this.name, this.email, this.password);
+      await this.authService.register(this.name, this.lastname, this.email, this.password);
       const toast = await this.toastController.create({
         message: this.translate.instant('Register Success'),
         duration: 2000,
